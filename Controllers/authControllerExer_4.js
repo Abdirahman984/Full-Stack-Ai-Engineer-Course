@@ -1,0 +1,45 @@
+import userInfo from "../Module/UserInfo.js";
+import { generateToken } from "../Utills/generateToken.js"
+
+// register 
+export const register = async (req, res, next) => {
+    let { name, email, password, role } = req.body
+
+    try {
+        email = email.toLowerCase();
+        const user = await userInfo.findOne({ email })
+        if (user) return res.status(404).json({ message: "email have been already taken" })
+
+        const newUser = await userInfo.create({ name, email, password, role })
+        if (!newUser) return res.status(404).json({ message: "user is not found" })
+        console.log('new user info', newUser)
+
+        const token = generateToken({ id: newUser._id })
+        res.status(201).json({ token })
+        console.log("token info", token)
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+// login 
+export const login = async (req, res, next) => {
+    let { email, password } = req.body
+
+    try {
+        const logingUser = await userInfo.findOne({ email })
+        if (!logingUser || !(await logingUser.comparePassword(password))) return res.status(401).json({ message: 'invalid email or password' })
+        console.log("login info", logingUser)
+
+        const token = generateToken({ id: logingUser._id })
+        res.status(201).json({ token })
+
+
+    } catch (error) {
+        next(error)
+    }
+}
+
+
+

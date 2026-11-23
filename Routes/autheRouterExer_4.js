@@ -1,0 +1,72 @@
+import express from 'express'
+import { getProfile, login, register } from '../Controllers/authControllerExer_4.js';
+
+import { validate } from '../MiddleWare/validateZod.js';
+import { createUserSchema } from '../Shema/valiteUser.js';
+import { protect } from '../MiddleWare/authorizeMiddleExer_4.js';
+
+
+
+const router = express.Router();
+
+/**
+ * @swagger
+ * /auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - email
+ *               - password
+ *             properties:
+ *               name:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: User registered
+ */
+
+
+/**
+ * @swagger
+ * /auth/login:
+ *   post:
+ *     summary: Log in a user
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Login successful, returns JWT token
+ */
+
+
+router.post('/register', validate(createUserSchema), register),
+ router.post('/login', login)
+router.get('/profile', protect, getProfile)
+
+
+export default router
