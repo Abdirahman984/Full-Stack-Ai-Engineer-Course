@@ -5,10 +5,10 @@ import dotenv from 'dotenv'
 
 dotenv.config();
 
-import userRoutes from './Routes/UserRouter.js'
-import authRoutes from './Routes/authRouter.js'
-import adminRoutes from './Routes/adminRouter.js'
-import { errorHandler } from './MiddleWare/errorHandler.js';
+import userRoutes from '../Routes/UserRouterExe_3.js'
+import authRoutes from '../Routes/authRouterExe_3.js'
+import adminRoutes from '../Routes/adminRouterExe_3.js'
+import { errorHandler } from '../MiddleWare/errorHandlerExe_3.js';
 
 app.use(express.json())
 

@@ -1,13 +1,14 @@
 import express from 'express'
-import { getProfile, login, register } from '../Controllers/authControllerExer_4.js';
+const router = express.Router();
 
+import { getProfile, login, register } from '../Controllers/authControllerExer_4.js';
 import { validate } from '../MiddleWare/validateZod.js';
 import { createUserSchema } from '../Shema/valiteUser.js';
 import { protect } from '../MiddleWare/authorizeMiddleExer_4.js';
 
 
 
-const router = express.Router();
+
 
 /**
  * @swagger

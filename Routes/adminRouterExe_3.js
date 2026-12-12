@@ -1,6 +1,6 @@
 import express from 'express'
-import { protect } from '../MiddleWare/authMiddleWare.js';
-import { authorize } from '../MiddleWare/athorize.js';
+import { protect } from '../MiddleWare/authMiddleWareExe_3.js';
+import { authorize } from '../MiddleWare/athorizeExe_3.js';
 
 const router = express.Router();
 
