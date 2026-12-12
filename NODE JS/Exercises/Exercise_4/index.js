@@ -4,8 +4,6 @@ const app = express();
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './Utills/swagger.js';
 
-
-
 import mongoose from 'mongoose';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
@@ -19,7 +17,6 @@ import uploadRouter from '../Exercises/Routes/uploadRouter.js'
 import { errorHandler } from './MiddleWare/errorHandlerExer_4.js';
 
 app.use(express.json());
-
 
 
 app.get('/', (req, res) => {
