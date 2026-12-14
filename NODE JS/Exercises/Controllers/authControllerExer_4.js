@@ -27,8 +27,15 @@ export const register = async (req, res, next) => {
 export const login = async (req, res, next) => {
     let { email, password } = req.body
 
+    
     try {
+        if (!email || !password) {
+            return res.status(400).json({ message: 'email and password are required' })
+        }
+        // same lowercase rule as register, or "Test@x.com" would never match
+        email = email.toLowerCase();
         const logingUser = await userInfo.findOne({ email })
+        
         if (!logingUser || !(await logingUser.comparePassword(password))) return res.status(401).json({ message: 'invalid email or password' })
         console.log("login info", logingUser)
 

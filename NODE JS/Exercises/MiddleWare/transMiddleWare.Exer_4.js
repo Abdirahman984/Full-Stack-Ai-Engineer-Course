@@ -5,12 +5,18 @@ export const protect = async (req, res, next) => {
     const token = headers.authorization?.split(" ")[1]
     if (!token) return res.status(401).json({ message: "token is not provided" })
 
+
+    let decoded
     try {
-        const decode = await jwt.verify(token, process.env.MONGODB_URL_INCOME)
-        req.user = await User.findById(decode.id)
-        next();
+        decoded = jwt.verify(token, process.env.JWT_SECRET)
+    } catch (error) {
+        return res.status(401).json({ message: 'Invalid or expired token' })
     }
-    catch (erro) {
-        res.status(401).json({ message: 'Invalid or expired token', erro });
+
+    try {
+        req.user = await User.findById(decoded.id)
+        next()
+    } catch (error) {
+        next(error)
     }
 }

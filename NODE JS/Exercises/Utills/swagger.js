@@ -9,6 +9,7 @@ const __dirname = path.dirname(__filename);
 const routesGlob = path.join(__dirname, '../Routes/*.js').replaceAll(path.sep, '/');
 console.log('Looking for routes at:', routesGlob);
 
+
 const options = {
     definition: {
         openapi: '3.0.0',
@@ -19,7 +20,7 @@ const options = {
         },
         servers: [
             {
-                url: 'http://localhost:3000'
+                url: '/'
             }
         ],
         components: {

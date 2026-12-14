@@ -5,6 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
+    "build" : "npm install",
      "start": "node Exercise_4/index.js",
      "dev": "nodemon Exercise_4/index.js"
   },

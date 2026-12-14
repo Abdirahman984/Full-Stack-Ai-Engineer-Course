@@ -1,3 +1,4 @@
+
 import express from 'express'
 const router = express.Router();
 
@@ -31,7 +32,9 @@ import { protect } from '../MiddleWare/authorizeMiddleExer_4.js';
  *                 type: string
  *     responses:
  *       201:
- *         description: User registered
+ *         description: User registered, returns JWT token
+ *       409:
+ *         description: Email has already been taken
  */
 
 
@@ -58,6 +61,8 @@ import { protect } from '../MiddleWare/authorizeMiddleExer_4.js';
  *     responses:
  *       200:
  *         description: Login successful, returns JWT token
+ *       401:
+ *         description: Invalid email or password
  */
 
 /**
@@ -75,8 +80,8 @@ import { protect } from '../MiddleWare/authorizeMiddleExer_4.js';
  *         description: Unauthorized
  */
 
-router.post('/register', validate(createUserSchema), register),
- router.post('/login', login)
+router.post('/register', validate(createUserSchema), register)
+router.post('/login', login)
 router.get('/profile', protect, getProfile)
 
 

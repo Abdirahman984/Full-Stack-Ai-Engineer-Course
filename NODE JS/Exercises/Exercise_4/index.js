@@ -18,6 +18,11 @@ import { errorHandler } from '../MiddleWare/errorHandlerExer_4.js';
 
 app.use(express.json());
 
+app.set('trust proxy', 1)
+
+app.use(helmet());
+app.use(limiter);
+app.use(express.json());
 
 app.get('/', (req, res) => {
     res.json("its working")
@@ -30,15 +35,13 @@ app.use('/upload', uploadRouter)
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 console.log('Swagger paths:', Object.keys(swaggerSpec.paths || {}));
 
-app.use(helmet());
-app.use(rateLimit)
-
 app.use(errorHandler)
 
 mongoose.connect(process.env.NODE_ENV == 'development' ? process.env.MONGODB_URL_INCOME_DEV : process.env.MONGODB_URL_INCOME_PRO)
     .then(() => console.log("✅ mongodb is connected successfully"))
     .catch((err) => console.log("❌ mongoDb is not connected", err))
 
-app.listen(3000, () => {
+const PORT = process.env.PORT || 3000
+app.listen(PORT, () => {
     console.log('✅ server is running http//localhost/:3000')
 })
