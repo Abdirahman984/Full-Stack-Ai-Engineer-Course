@@ -6,10 +6,6 @@ import { validate } from '../MiddleWare/validateZod.js';
 import { createUserSchema } from '../Shema/valiteUser.js';
 import { protect } from '../MiddleWare/authorizeMiddleExer_4.js';
 
-
-
-
-
 /**
  * @swagger
  * /auth/register:
@@ -64,6 +60,20 @@ import { protect } from '../MiddleWare/authorizeMiddleExer_4.js';
  *         description: Login successful, returns JWT token
  */
 
+/**
+ * @swagger
+ * /auth/profile:
+ *   get:
+ *     summary: Get logged-in user profile
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Profile retrieved successfully
+ *       401:
+ *         description: Unauthorized
+ */
 
 router.post('/register', validate(createUserSchema), register),
  router.post('/login', login)
