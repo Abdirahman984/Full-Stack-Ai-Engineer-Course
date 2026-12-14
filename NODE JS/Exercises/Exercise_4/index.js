@@ -6,7 +6,7 @@ import { swaggerSpec } from '../Utills/swagger.js';
 
 import mongoose from 'mongoose';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import { limiter } from '../MiddleWare/rateLimit.js';
 import dotenv from 'dotenv'
 dotenv.config();
 
